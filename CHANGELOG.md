@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.0.8](https://github.com/RockefellerArchiveCenter/aquila/compare/v1.0.7...v1.0.8) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** Scheduled dependency updates ([b7b632e](https://github.com/RockefellerArchiveCenter/aquila/commit/b7b632e1bda4b703a3f5f336c3acd24dc3d2c2cd))
+* **deps:** Scheduled dependency updates ([b7b632e](https://github.com/RockefellerArchiveCenter/aquila/commit/b7b632e1bda4b703a3f5f336c3acd24dc3d2c2cd))
+* **deps:** Scheduled dependency updates ([350adf9](https://github.com/RockefellerArchiveCenter/aquila/commit/350adf95c402f17697702f13e2fc44ecf0e7691e))
+* **deps:** Scheduled dependency updates ([350adf9](https://github.com/RockefellerArchiveCenter/aquila/commit/350adf95c402f17697702f13e2fc44ecf0e7691e))
+* **deps:** Scheduled dependency updates ([29f3a33](https://github.com/RockefellerArchiveCenter/aquila/commit/29f3a3328aac3043431d34494a70718fcaaccee0))
+
 ## [1.0.7](https://github.com/RockefellerArchiveCenter/aquila/compare/v1.0.6...v1.0.7) (2026-11-02)
 
 
