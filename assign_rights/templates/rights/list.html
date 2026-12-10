@@ -8,22 +8,24 @@
 {% endblock %}
 
 {% block content %}
-<table class="table table-striped">
-  <thead>
-    <tr>
-      <th scope="col">Basis</th>
-      <th scope="col">Note</th>
-      <th scope="col">Rights Granted or Restricted</th>
-    </tr>
-  </thead>
-  <tbody>
-    {% for rightsshell in object_list %}
-    <tr>
-      <td><a href=' {{ rightsshell.get_absolute_url }}'>{{ rightsshell }}</a></td>
-      <td>{{ rightsshell.basis_note }}</td>
-      <td>{% for rights_granted in rightsshell.rightsgranted_set.all %}{{rights_granted}}{% if not forloop.last %}<br/>{% endif %}{% endfor %}</td>
-    </tr>
-    {% endfor %}
-  </tbody>
-</table>
+<div class="table-responsive">
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th scope="col">Basis</th>
+        <th scope="col">Note</th>
+        <th scope="col">Rights Granted or Restricted</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for rightsshell in object_list %}
+      <tr>
+        <td><a href=' {{ rightsshell.get_absolute_url }}'>{{ rightsshell }}</a></td>
+        <td>{{ rightsshell.basis_note }}</td>
+        <td>{% for rights_granted in rightsshell.rightsgranted_set.all %}{{rights_granted}}{% if not forloop.last %}<br/>{% endif %}{% endfor %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
 {% endblock %}
