@@ -79,15 +79,15 @@ class RightsShellForm(DatesFormMixin, ModelForm):
     rights_begin = ChoiceField(
         label="Start of Rights",
         choices=(("", "---------"),
-                 ("start_date", "These rights start on a specific date"),
-                 ("start_date_period", "These rights start after an embargo period"),
-                 ("start_date_period_zero", "These rights start on creation date of materials")))
+                 ("start_date", "On a specific date"),
+                 ("start_date_period", "After an embargo period"),
+                 ("start_date_period_zero", "On creation date of materials")))
     rights_end = ChoiceField(
         label="End of Rights",
         choices=(("", "---------"),
-                 ("end_date", "These rights end on a specific date"),
-                 ("end_date_period", "These rights end after an embargo period"),
-                 ("end_date_open", "There is no end date for these rights")))
+                 ("end_date", "On a specific date"),
+                 ("end_date_period", "After an embargo period"),
+                 ("end_date_open", "No end date")))
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -225,15 +225,15 @@ class RightsGrantedForm(DatesFormMixin, ModelForm):
     restriction_begin = ChoiceField(
         label="Start of Restriction",
         choices=(("", "-------"),
-                 ("start_date", "This restriction starts on a specific date"),
-                 ("start_date_period", "This restriction starts after an embargo period"),
-                 ("start_date_period_zero", "This restriction starts on creation date of materials")))
+                 ("start_date", "On a specific date"),
+                 ("start_date_period", "After an embargo period"),
+                 ("start_date_period_zero", "On creation date of materials")))
     restriction_end = ChoiceField(
         label="End of Restriction",
         choices=(("", "-------"),
-                 ("end_date", "This restriction ends on a specific date"),
-                 ("end_date_period", "This restriction ends after an embargo period"),
-                 ("end_date_open", "There is no end date for this restriction")))
+                 ("end_date", "On a specific date"),
+                 ("end_date_period", "After an embargo period"),
+                 ("end_date_open", "No end date")))
 
     class Meta:
         model = RightsGranted

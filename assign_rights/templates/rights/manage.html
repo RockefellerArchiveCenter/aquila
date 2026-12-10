@@ -91,9 +91,9 @@
                   v-bind="errorAttrs(rights_granted, 'restriction_begin')"
                   required="required">
             <option value="">-------</option>
-            <option value="start_date">This restriction starts on a specific date</option>
-            <option value="start_date_period">This restriction starts after an embargo period</option>
-            <option value="start_date_period_zero">This restriction starts on creation date of materials</option>
+            <option value="start_date">On a specific date</option>
+            <option value="start_date_period">After an embargo period</option>
+            <option value="start_date_period_zero">On creation date of materials</option>
           </select>
           <div v-if="rights_granted.errors.restriction_begin" v-bind:id="errorId(rights_granted, 'restriction_begin')" class="input__error">[[ rights_granted.errors.restriction_begin ]]</div>
         </div>
@@ -132,9 +132,9 @@
                   v-bind="errorAttrs(rights_granted, 'restriction_end')"
                   required="required">
             <option value="">-------</option>
-            <option value="end_date">This restriction ends on a specific date</option>
-            <option value="end_date_period">This restriction ends after an embargo period</option>
-            <option value="end_date_open">There is no end date for this restriction</option>
+            <option value="end_date">On a specific date</option>
+            <option value="end_date_period">After an embargo period</option>
+            <option value="end_date_open">No end date</option>
           </select>
           <div v-if="rights_granted.errors.restriction_end" v-bind:id="errorId(rights_granted, 'restriction_end')" class="input__error">[[ rights_granted.errors.restriction_end ]]</div>
         </div>

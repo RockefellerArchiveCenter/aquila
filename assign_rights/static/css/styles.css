@@ -32,6 +32,14 @@
   width: 100%;
 }
 
+/* Gives Rights Granted fields more width on small screens so select options aren't cut off */
+.form--manage .card--container {
+  @media screen and (max-width: 36.24em) {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
 .rights-details {
   grid-column: 1 / span 12;
   @media screen and (min-width: 64em) {
