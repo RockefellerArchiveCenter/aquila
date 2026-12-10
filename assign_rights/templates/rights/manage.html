@@ -60,54 +60,42 @@
           <select v-bind:name="'rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-act'"
                   v-model="rights_granted.act"
                   v-bind:id="'id_rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-act'"
-                  v-bind:aria-invalid="rights_granted.act_error ? 'true' : null"
-                  v-bind:aria-describedby="rights_granted.act_error ? 'error_id_rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-act' : null"
+                  v-bind="errorAttrs(rights_granted, 'act')"
                   required="required">
             <option value="">-------</option>
             {% for value, text in act_choices %}
             <option value={{value}}>{{text}}</option>
             {% endfor %}
           </select>
-          <div v-if="rights_granted.act_error"
-                v-bind:id="'error_id_rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-act'"
-                class="input__error">[[ rights_granted.act_error ]]
-          </div>
+          <div v-if="rights_granted.errors.act" v-bind:id="errorId(rights_granted, 'act')" class="input__error">[[ rights_granted.errors.act ]]</div>
         </div>
         <div class="form-group input">
           <label v-bind:for="'id_rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-restriction'">Restriction*</label>
           <select v-bind:name="'rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-restriction'"
                   v-model="rights_granted.restriction"
                   v-bind:id="'id_rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-restriction'"
-                  v-bind:aria-invalid="rights_granted.restriction_error ? 'true' : null"
-                  v-bind:aria-describedby="rights_granted.restriction_error ? 'error_id_rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-restriction' : null"
+                  v-bind="errorAttrs(rights_granted, 'restriction')"
                   required="required">
             <option value="">-------</option>
             {% for value, text in restriction_choices %}
             <option value={{value}}>{{text}}</option>
             {% endfor %}
           </select>
-          <div v-if="rights_granted.restriction_error"
-                v-bind:id="'error_id_rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-restriction'"
-                class="input__error">[[ rights_granted.restriction_error ]]
-          </div>
+          <div v-if="rights_granted.errors.restriction" v-bind:id="errorId(rights_granted, 'restriction')" class="input__error">[[ rights_granted.errors.restriction ]]</div>
         </div>
         <div class="form-group input">
           <label v-bind:for="'id_rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-restriction_begin'">Start of Restriction*</label>
           <select v-bind:name="'rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-restriction_begin'"
                   v-model="rights_granted.restriction_begin"
                   v-bind:id="'id_rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-restriction_begin'"
-                  v-bind:aria-invalid="rights_granted.restriction_begin_error ? 'true' : null"
-                  v-bind:aria-describedby="rights_granted.restriction_begin_error ? 'error_id_rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-restriction_begin' : null"
+                  v-bind="errorAttrs(rights_granted, 'restriction_begin')"
                   required="required">
             <option value="">-------</option>
             <option value="start_date">This restriction starts on a specific date</option>
             <option value="start_date_period">This restriction starts after an embargo period</option>
             <option value="start_date_period_zero">This restriction starts on creation date of materials</option>
           </select>
-          <div v-if="rights_granted.restriction_begin_error"
-                v-bind:id="'error_id_rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-restriction_begin'"
-                class="input__error">[[ rights_granted.restriction_begin_error ]]
-          </div>
+          <div v-if="rights_granted.errors.restriction_begin" v-bind:id="errorId(rights_granted, 'restriction_begin')" class="input__error">[[ rights_granted.errors.restriction_begin ]]</div>
         </div>
         <div v-if="rights_granted.restriction_begin == 'start_date'" class="form-group input">
           <label v-bind:for="'id_rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-start_date'">Start Date (yyyy-mm-dd)*</label>
@@ -116,14 +104,9 @@
                   v-bind:name="'rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-start_date'"
                   v-model="rights_granted.start_date"
                   v-bind:id="'id_rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-start_date'"
-                  v-bind:aria-invalid="rights_granted.start_date_error ? 'true' : null"
-                  v-bind:aria-describedby="rights_granted.start_date_error ? 'error_id_rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-start_date' : null"
-                  v-bind:class="[[rights_granted.start_date_error && 'is-invalid']]"
+                  v-bind="errorAttrs(rights_granted, 'start_date')"
                   required="required">
-          <div v-if="rights_granted.start_date_error"
-                v-bind:id="'error_id_rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-start_date'"
-                class="input__error">[[ rights_granted.start_date_error ]]
-          </div>
+          <div v-if="rights_granted.errors.start_date" v-bind:id="errorId(rights_granted, 'start_date')" class="input__error">[[ rights_granted.errors.start_date ]]</div>
         </div>
         <div v-if="rights_granted.restriction_begin == 'start_date_period'" class="form-group input">
           <label v-bind:for="'id_rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-start_date_period'">Start Date Embargo Period (in years)*</label>
@@ -131,13 +114,9 @@
                   v-bind:name="'rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-start_date_period'"
                   v-model="rights_granted.start_date_period"
                   v-bind:id="'id_rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-start_date_period'"
-                  v-bind:aria-invalid="rights_granted.start_date_period_error ? 'true' : null"
-                  v-bind:aria-describedby="rights_granted.start_date_period_error ? 'error_id_rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-start_date_period' : null"
+                  v-bind="errorAttrs(rights_granted, 'start_date_period')"
                   required="required">
-          <div v-if="rights_granted.start_date_period_error"
-                v-bind:id="'error_id_rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-start_date_period'"
-                class="input__error">[[ rights_granted.start_date_period_error ]]
-          </div>
+          <div v-if="rights_granted.errors.start_date_period" v-bind:id="errorId(rights_granted, 'start_date_period')" class="input__error">[[ rights_granted.errors.start_date_period ]]</div>
         </div>
         <div v-if="rights_granted.restriction_begin == 'start_date_period_zero'" class="form-group input">
           <input type="hidden"
@@ -150,18 +129,14 @@
           <select v-bind:name="'rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-restriction_end'"
                   v-model="rights_granted.restriction_end"
                   v-bind:id="'id_rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-restriction_end'"
-                  v-bind:aria-invalid="rights_granted.restriction_end_error ? 'true' : null"
-                  v-bind:aria-describedby="rights_granted.restriction_end_error ? 'error_id_rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-restriction_end' : null"
+                  v-bind="errorAttrs(rights_granted, 'restriction_end')"
                   required="required">
             <option value="">-------</option>
             <option value="end_date">This restriction ends on a specific date</option>
             <option value="end_date_period">This restriction ends after an embargo period</option>
             <option value="end_date_open">There is no end date for this restriction</option>
           </select>
-          <div v-if="rights_granted.restriction_end_error"
-                v-bind:id="'error_id_rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-restriction_end'"
-                class="input__error">[[ rights_granted.restriction_end_error ]]
-          </div>
+          <div v-if="rights_granted.errors.restriction_end" v-bind:id="errorId(rights_granted, 'restriction_end')" class="input__error">[[ rights_granted.errors.restriction_end ]]</div>
         </div>
         <div v-if="rights_granted.restriction_end=='end_date'" class="form-group input">
           <label v-bind:for="'id_rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-end_date'">End Date (yyyy-mm-dd)*</label>
@@ -170,14 +145,9 @@
                   v-bind:name="'rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-end_date'"
                   v-model="rights_granted.end_date"
                   v-bind:id="'id_rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-end_date'"
-                  v-bind:aria-invalid="rights_granted.end_date_error ? 'true' : null"
-                  v-bind:aria-describedby="rights_granted.end_date_error ? 'error_id_rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-end_date' : null"
-                  v-bind:class="[[rights_granted.start_date_error && 'is-invalid']]"
+                  v-bind="errorAttrs(rights_granted, 'end_date')"
                   required="required">
-            <div v-if="rights_granted.end_date_error"
-                  v-bind:id="'error_id_rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-end_date'"
-                  class="input__error">[[ rights_granted.end_date_error ]]
-            </div>
+          <div v-if="rights_granted.errors.end_date" v-bind:id="errorId(rights_granted, 'end_date')" class="input__error">[[ rights_granted.errors.end_date ]]</div>
         </div>
         <div v-if="rights_granted.restriction_end=='end_date_period'" class="form-group input">
           <label v-bind:for="'id_rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-end_date_period'">End Date Embargo Period (in years)*</label>
@@ -185,13 +155,9 @@
                   v-bind:name="'rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-end_date_period'"
                   v-model="rights_granted.end_date_period"
                   v-bind:id="'id_rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-end_date_period'"
-                  v-bind:aria-invalid="rights_granted.end_date_period_error ? 'true' : null"
-                  v-bind:aria-describedby="rights_granted.end_date_period_error ? 'error_id_rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-end_date_period' : null"
+                  v-bind="errorAttrs(rights_granted, 'end_date_period')"
                   required="required">
-          <div v-if="rights_granted.end_date_period_error"
-                v-bind:id="'error_id_rightsgranted_set-'+rights_granted.rights_granted_formset_index+'-end_date_period'"
-                class="input__error">[[ rights_granted.end_date_period_error ]]
-          </div>
+          <div v-if="rights_granted.errors.end_date_period" v-bind:id="errorId(rights_granted, 'end_date_period')" class="input__error">[[ rights_granted.errors.end_date_period ]]</div>
         </div>
         <div v-if="rights_granted.restriction_end=='end_date_open'">
           <input type="hidden"
@@ -233,24 +199,17 @@
             id:  {% if not nested_form.id.value %}null{% else %}{{ nested_form.id.value }}{% endif %},
             rights_granted_formset_index: {{ forloop.counter0 }},
             marked_for_delete: false,
+            errors: { {% for field, error in nested_form.errors.items %}{{ field }}: '{{ error }}', {% endfor %} },
             act: '{{ nested_form.act.value|default_if_none:"" }}',
-            act_error: '{{ nested_form.errors.act|default_if_none:"" }}',
             restriction: '{{ nested_form.restriction.value|default_if_none:"" }}',
-            restriction_error: '{{ nested_form.errors.restriction|default_if_none:"" }}',
             restriction_begin: {% if nested_form.restriction_begin.value %}'{{ nested_form.restriction_begin.value|escapejs }}'{% elif nested_form.start_date.value %}'start_date'{% elif nested_form.start_date_period.value %}'start_date_period'{% elif nested_form.start_date_period.value == 0 %}'start_date_period_zero'{% else %}''{% endif %},
-            restriction_begin_error: '{{ nested_form.errors.restriction_begin|default_if_none:"" }}',
             restriction_end: {% if nested_form.restriction_end.value %}'{{ nested_form.restriction_end.value|escapejs }}'{% elif nested_form.end_date.value %}'end_date'{% elif nested_form.end_date_period.value or nested_form.end_date_period.value == 0 %}'end_date_period'{% elif nested_form.end_date_open.value %}'end_date_open'{% else %}''{% endif %},
-            restriction_end_error: '{{ nested_form.errors.restriction_end|default_if_none:"" }}',
             start_date: '{{ nested_form.start_date.value|isoformat_date_or_string|default_if_none:"" }}',
-            start_date_error: '{{ nested_form.errors.start_date|default_if_none:"" }}',
             start_date_period: '{{ nested_form.start_date_period.value|default_if_none:"" }}',
-            start_date_period_error: '{{ nested_form.errors.start_date_period|default_if_none:"" }}',
             end_date: '{{ nested_form.end_date.value|isoformat_date_or_string|default_if_none:"" }}',
-            end_date_error: '{{ nested_form.errors.end_date|default_if_none:"" }}',
             end_date_period: '{{ nested_form.end_date_period.value|default_if_none:"" }}',
-            end_date_period_error: '{{ nested_form.errors.end_date_period|default_if_none:"" }}',
             end_date_open: '{{ nested_form.end_date_open.value|default_if_none:"" }}',
-            granted_note: '{{ nested_form.granted_note.value|default_if_none:"" }}',
+            granted_note: '{{ nested_form.granted_note.value|default_if_none:""|escapejs }}',
         },
         {% endfor %}
       {% endif %}
@@ -281,6 +240,14 @@
                  {% else %}''{% endif %},
     },
     methods: {
+      errorId: function (rights_granted, field) {
+        return 'error_id_rightsgranted_set-' + rights_granted.rights_granted_formset_index + '-' + field;
+      },
+      errorAttrs: function (rights_granted, field) {
+        // Marks a field invalid and links it to its error message when the server returned an error
+        if (!rights_granted.errors[field]) return {};
+        return {'aria-invalid': 'true', 'aria-describedby': this.errorId(rights_granted, field)};
+      },
       getIndexAmongVisibleRightsGranted: function (rights_granted_index) {
         return this.$data.rights_basis.rights_granted.filter((r, i) => i < rights_granted_index && !r.marked_for_delete).length
       },
@@ -298,6 +265,7 @@
         event.preventDefault();
         const default_new_rights_granted = {
           rights_granted_formset_index: this.getTotalRightsGrantedForms(),
+          errors: {},
           act: '',
           restriction: '',
           restriction_begin: '',

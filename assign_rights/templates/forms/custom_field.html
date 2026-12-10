@@ -34,14 +34,7 @@
                 <label for="{{ field.id_for_label }}" class="{%if use_custom_control%}custom-control-label{% else %}form-check-label{% endif %}{% if field.field.required %} requiredField{% endif %}">
                     {{ field.label|safe }}{% if field.field.required %}<span class="asteriskField">*</span>{% endif %}
                 </label>
-                {% if form_show_errors and field.errors %}
-                    <div id="{{ field.auto_id }}_error">
-                    {% for error in field.errors %}
-                        <span id="error_{{ forloop.counter }}_{{ field.auto_id }}" class="invalid-feedback">{{ error }}</span>
-                    {% endfor %}
-                    </div>
-                {% endif %}
-                {% include 'bootstrap4/layout/help_text.html' %}
+                {% include 'forms/help_text_and_errors.html' %}
             {% elif field|is_file and use_custom_control  %}
                 {% include 'bootstrap4/layout/field_file.html' %}
             {% else %}
@@ -51,14 +44,7 @@
                     {% else %}
                         {% crispy_field field %}
                     {% endif %}
-                    {% if form_show_errors and field.errors %}
-                        <div id="{{ field.auto_id }}_error">
-                        {% for error in field.errors %}
-                            <span id="error_{{ forloop.counter }}_{{ field.auto_id }}" class="invalid-feedback">{{ error }}</span>
-                        {% endfor %}
-                        </div>
-                    {% endif %}
-                    {% include 'bootstrap4/layout/help_text.html' %}
+                    {% include 'forms/help_text_and_errors.html' %}
                 </div>
             {% endif %}
         {% endif %}
