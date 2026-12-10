@@ -105,6 +105,12 @@ class RightsShellForm(ModelForm):
                 self.add_error('start_date', "The start date must be before the end date.")
                 self.add_error('end_date', "The end date must be after the start date.")
 
+        # Require the date or embargo period field named by the chosen start/end of rights
+        for field in (cleaned_data.get("rights_begin"), cleaned_data.get("rights_end")):
+            if field in ("start_date", "start_date_period", "end_date", "end_date_period"):
+                if field not in self.errors and cleaned_data.get(field) is None:
+                    self.add_error(field, "This field is required.")
+
 
 class RightsShellUpdateForm(RightsShellForm):
     class Meta(RightsShellForm.Meta):
@@ -204,6 +210,19 @@ class StatuteForm(RightsShellForm):
 
 
 class RightsGrantedForm(ModelForm):
+    restriction_begin = ChoiceField(
+        label="Start of Restriction",
+        choices=(("", "-------"),
+                 ("start_date", "This restriction starts on a specific date"),
+                 ("start_date_period", "This restriction starts after an embargo period"),
+                 ("start_date_period_zero", "This restriction starts on creation date of materials")))
+    restriction_end = ChoiceField(
+        label="End of Restriction",
+        choices=(("", "-------"),
+                 ("end_date", "This restriction ends on a specific date"),
+                 ("end_date_period", "This restriction ends after an embargo period"),
+                 ("end_date_open", "There is no end date for this restriction")))
+
     class Meta:
         model = RightsGranted
         fields = [
@@ -227,6 +246,12 @@ class RightsGrantedForm(ModelForm):
             if start_date > end_date:
                 self.add_error('start_date', "The start date must be before the end date.")
                 self.add_error('end_date', "The end date must be after the start date.")
+
+        # Require the date or embargo period field named by the chosen start/end of restriction
+        for field in (cleaned_data.get("restriction_begin"), cleaned_data.get("restriction_end")):
+            if field in ("start_date", "start_date_period", "end_date", "end_date_period"):
+                if field not in self.errors and cleaned_data.get(field) is None:
+                    self.add_error(field, "This field is required.")
 
 
 RightsGrantedFormSet = inlineformset_factory(
