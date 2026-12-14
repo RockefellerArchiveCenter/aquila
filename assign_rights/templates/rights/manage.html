@@ -179,7 +179,7 @@
     </div>
 
     <div class="mb-4">
-      <button v-on:click="addNewRightsGranted($event)"
+      <button v-on:click="addNewRightsGranted($event)" ref="addRightsGranted"
         class="btn btn--sm btn--light-blue">Add New Rights Granted</button>
     </div>
     <button type="submit" class="btn btn--sm btn--blue">Save</button>
@@ -285,6 +285,8 @@
         } else {
           this.$data.rights_basis.rights_granted.splice(rights_granted_index, 1)
         }
+        // Move focus when the removed section's button disappears
+        this.$refs.addRightsGranted.focus();
       },
     }
   });
