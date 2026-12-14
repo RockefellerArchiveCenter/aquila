@@ -21,7 +21,7 @@
     <tbody>
       {% for rightsshell in object_list %}
       <tr>
-        <td><a href=' {{ rightsshell.get_absolute_url }}'>{{ rightsshell }}</a></td>
+        <td><a href=' {{ rightsshell.get_absolute_url }}'>ID# {{ rightsshell.pk }} - {{ rightsshell.get_rights_basis_display }}</a></td>
         <td>{{ rightsshell.basis_note }}</td>
         <td>{% for rights_granted in rightsshell.rightsgranted_set.all %}{{rights_granted}}{% if not forloop.last %}<br/>{% endif %}{% endfor %}</td>
       </tr>

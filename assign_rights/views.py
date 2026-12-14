@@ -131,7 +131,7 @@ class RightsShellUpdateView(PageTitleMixin, EditMixin, UpdateView):
             return super().form_invalid(form)
 
     def get_page_title(self, context):
-        return "Update {}".format(str(context["object"]))
+        return "Update ID# {} - {}".format(context["object"].pk, context["object"].get_rights_basis_display())
 
 
 class RightsShellDeleteView(PageTitleMixin, DeleteMixin, DeleteView):
@@ -148,7 +148,7 @@ class RightsShellDetailView(PageTitleMixin, DetailView):
     template_name = "rights/detail.html"
 
     def get_page_title(self, context):
-        return str(context["object"])
+        return "ID# {} - {}".format(context["object"].pk, context["object"].get_rights_basis_display())
 
 
 class GroupingListView(PageTitleMixin, ListView):
