@@ -8,6 +8,7 @@
 {% endblock %}
 
 {% block content %}
+{% if object_list %}
 <div class="table-responsive">
   <table class="table table-striped">
     <thead>
@@ -28,4 +29,7 @@
     </tbody>
   </table>
 </div>
+{% else %}
+<p class="mt-20">No rights statements have been created.</p>
+{% endif %}
 {% endblock %}

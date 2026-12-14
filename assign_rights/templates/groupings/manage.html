@@ -22,6 +22,8 @@
 						{% if form.rights_shells.errors %}aria-invalid="true"{% endif %}>
 					<label for="id_rights_shells_{{value}}" class="checkbox--blue">{{ label }}</label>
 				</div>
+			{% empty %}
+				<p>No rights statements have been created. <a href="{% url 'rights-create' %}">Create a rights statement</a> first.</p>
 			{% endfor %}
 		</div>
 	</fieldset>
