@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.0.9](https://github.com/RockefellerArchiveCenter/aquila/compare/v1.0.8...v1.0.9) (2026-12-14)
+
+
+### Bug Fixes
+
+* add required form fields legend for asterisks ([90721f9](https://github.com/RockefellerArchiveCenter/aquila/commit/90721f9a36e1b230005f328bcb5f91fa6111121a))
+* assign new focus when rights granted is removed ([188af5a](https://github.com/RockefellerArchiveCenter/aquila/commit/188af5aefb22a8c9f967b62bb23b0cd1cc93d7cf))
+* cleanup unclosed divs and correctly link login form error message ([d1a1380](https://github.com/RockefellerArchiveCenter/aquila/commit/d1a1380ba273b18ea7e7a3d20dadda7959522241))
+* connect the remove button label to clarify its action ([0903b2c](https://github.com/RockefellerArchiveCenter/aquila/commit/0903b2cde75b45fa3af1f15c6d1e53077d7053a0))
+* correctly link checkbox errors to input and space out form groups for better visual differentiation ([cf5daa1](https://github.com/RockefellerArchiveCenter/aquila/commit/cf5daa17c925c763c4e4ae88e9d1150ad425075d))
+* hide emoji from sr ([4a885f7](https://github.com/RockefellerArchiveCenter/aquila/commit/4a885f75705c080e0313d6b691c927b9b4d6f6a0))
+* improve form label format instructions ([a365b0c](https://github.com/RockefellerArchiveCenter/aquila/commit/a365b0c180e976717bf17239686ad7938089bafc))
+* move focus to first invalid field and correctly link error messages ([4b936a7](https://github.com/RockefellerArchiveCenter/aquila/commit/4b936a7dbcbe23259d80e627b30d556a81c4fb29))
+* remove repetitive note text from rights links and titles ([0840b75](https://github.com/RockefellerArchiveCenter/aquila/commit/0840b7571d3878cd03dc21b5fa1ddfdbb6d50918))
+* replace no records with paragraphs noting what is missing ([6f953b4](https://github.com/RockefellerArchiveCenter/aquila/commit/6f953b450575c9d90271743b4abe637c73ac7c2f))
+* shorten start and end option labels so they fit at 320px ([cbe0e31](https://github.com/RockefellerArchiveCenter/aquila/commit/cbe0e31aba8769d375fdd82bcf9d20647a5c4fd2))
+* update RAC style library from v1.0.4 to v2.2.1 ([763b41e](https://github.com/RockefellerArchiveCenter/aquila/commit/763b41e1a5894aabc21c28bd7754c0bf90086cda))
+* use descriptive page titles and remove emoji from title ([ccbe3e8](https://github.com/RockefellerArchiveCenter/aquila/commit/ccbe3e8613cfa743cbd436566a415746cf35423d))
+* validate all start and end date fields ([5dd3f72](https://github.com/RockefellerArchiveCenter/aquila/commit/5dd3f7221b8334816757d2c080e6615f78a7c268))
+
 ## [1.0.8](https://github.com/RockefellerArchiveCenter/aquila/compare/v1.0.7...v1.0.8) (2026-12-07)
 
 
