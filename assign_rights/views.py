@@ -32,7 +32,7 @@ class PageTitleMixin(object):
 
 class HomePage(PageTitleMixin, TemplateView):
     """Application landing page."""
-    page_title = "Aquila 🦅"
+    page_title = None
     template_name = "index.html"
 
 
@@ -131,14 +131,14 @@ class RightsShellUpdateView(PageTitleMixin, EditMixin, UpdateView):
             return super().form_invalid(form)
 
     def get_page_title(self, context):
-        return "Update {}".format(str(context["object"]))
+        return "Update ID# {} - {}".format(context["object"].pk, context["object"].get_rights_basis_display())
 
 
 class RightsShellDeleteView(PageTitleMixin, DeleteMixin, DeleteView):
     """Delete a rights statement."""
     model = RightsShell
     template_name = "rights/confirm_delete.html"
-    page_title = "Confirm Delete"
+    page_title = "Confirm Rights Delete"
     success_url = reverse_lazy("rights-list")
 
 
@@ -148,7 +148,7 @@ class RightsShellDetailView(PageTitleMixin, DetailView):
     template_name = "rights/detail.html"
 
     def get_page_title(self, context):
-        return str(context["object"])
+        return "ID# {} - {}".format(context["object"].pk, context["object"].get_rights_basis_display())
 
 
 class GroupingListView(PageTitleMixin, ListView):
@@ -171,7 +171,7 @@ class GroupingDeleteView(PageTitleMixin, DeleteMixin, DeleteView):
     model = Grouping
     success_url = reverse_lazy("groupings-list")
     template_name = "groupings/confirm_delete.html"
-    page_title = "Confirm Delete"
+    page_title = "Confirm Grouping Delete"
 
 
 class GroupingDetailView(PageTitleMixin, DetailView):
@@ -180,7 +180,7 @@ class GroupingDetailView(PageTitleMixin, DetailView):
     template_name = "groupings/detail.html"
 
     def get_page_title(self, context):
-        return context["object"].title
+        return "Grouping: {}".format(context["object"].title)
 
 
 class GroupingUpdateView(PageTitleMixin, EditMixin, UpdateView):
@@ -190,7 +190,7 @@ class GroupingUpdateView(PageTitleMixin, EditMixin, UpdateView):
     form_class = GroupingForm
 
     def get_page_title(self, context):
-        return "Update {}".format(context["object"].title)
+        return "Update Grouping: {}".format(context["object"].title)
 
 
 class RightsAssemblerView(APIView):

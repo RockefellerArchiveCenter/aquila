@@ -15,32 +15,40 @@
 
 .form--login {
   grid-column: 1 / span 12;
-  @media screen and (min-width: 1024px) {
+  @media screen and (min-width: 64em) {
     grid-column: 1 / span 4;
   }
 }
 
 .form--manage {
   grid-column: 1 / span 12;
-  @media screen and (min-width: 1024px) {
+  @media screen and (min-width: 64em) {
     grid-column: 1 / span 6;
   }
 }
 
 .form-group {
-  margin-bottom: 10px;
+  margin-bottom: 15px;
   width: 100%;
+}
+
+/* Gives Rights Granted fields more width on small screens so select options aren't cut off */
+.form--manage .card--container {
+  @media screen and (max-width: 36.24em) {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
 }
 
 .rights-details {
   grid-column: 1 / span 12;
-  @media screen and (min-width: 1024px) {
+  @media screen and (min-width: 64em) {
     grid-column: 1 / span 6;
   }
 }
 
 .card-list {
-  @media screen and (min-width: 580px) {
+  @media screen and (min-width: 36.25em) {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -68,7 +76,7 @@ used in crispy forms bootstrap4 templates */
   padding: 10px;
 }
 
-.invalid-feedback strong {
-  font-weight: normal;
-}
 
+.required-legend {
+  text-align: right;
+}
