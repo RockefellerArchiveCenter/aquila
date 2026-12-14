@@ -51,7 +51,8 @@
           Rights Granted [[getIndexAmongVisibleRightsGranted(rights_granted_index) + 1]]
         </h3>
         <button v-on:click="removeRightsGranted($event, rights_granted_index)"
-          class="btn btn--sm btn--orange mb-20">
+          class="btn btn--sm btn--orange mb-20"
+          v-bind:aria-label="'Remove Rights Granted ' + (getIndexAmongVisibleRightsGranted(rights_granted_index) + 1)">
           Remove
         </button>
 
