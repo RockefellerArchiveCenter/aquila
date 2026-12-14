@@ -49,19 +49,45 @@ class RightsShellCommonLayout(Layout):
         )
 
 
-class RightsShellForm(ModelForm):
+class DatesFormMixin:
+    """Validates the start and end dates of a form with begin and end choice fields.
+
+    Set begin_field and end_field to the names of the choice fields whose values
+    say which date or embargo period field is required.
+    """
+
+    def clean(self):
+        cleaned_data = super().clean()
+        end_date = cleaned_data.get("end_date")
+        start_date = cleaned_data.get("start_date")
+
+        if end_date and start_date:
+            if start_date > end_date:
+                self.add_error('start_date', "The start date must be before the end date.")
+                self.add_error('end_date', "The end date must be after the start date.")
+
+        for field in (cleaned_data.get(self.begin_field), cleaned_data.get(self.end_field)):
+            if field in ("start_date", "start_date_period", "end_date", "end_date_period"):
+                if field not in self.errors and cleaned_data.get(field) is None:
+                    self.add_error(field, "This field is required.")
+        return cleaned_data
+
+
+class RightsShellForm(DatesFormMixin, ModelForm):
+    begin_field = "rights_begin"
+    end_field = "rights_end"
     rights_begin = ChoiceField(
         label="Start of Rights",
         choices=(("", "---------"),
-                 ("start_date", "These rights start on a specific date"),
-                 ("start_date_period", "These rights start after an embargo period"),
-                 ("start_date_period_zero", "These rights start on creation date of materials")))
+                 ("start_date", "On a specific date"),
+                 ("start_date_period", "After an embargo period"),
+                 ("start_date_period_zero", "On creation date of materials")))
     rights_end = ChoiceField(
         label="End of Rights",
         choices=(("", "---------"),
-                 ("end_date", "These rights end on a specific date"),
-                 ("end_date_period", "These rights end after an embargo period"),
-                 ("end_date_open", "There is no end date for these rights")))
+                 ("end_date", "On a specific date"),
+                 ("end_date_period", "After an embargo period"),
+                 ("end_date_open", "No end date")))
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -89,21 +115,13 @@ class RightsShellForm(ModelForm):
             'start_date_period': "Start Date Embargo Period (in years)",
             'end_date_period': "End Date Embargo Period (in years)",
             'start_date': "Start Date (yyyy-mm-dd)",
-            'end_date': "End Date (yyyy-mm-dd)"
+            'end_date': "End Date (yyyy-mm-dd)",
+            'jurisdiction': 'Jurisdiction (2-letter country code)',
+            'determination_date': "Determination date (yyyy-mm-dd)"
         }
         widgets = {
             'rights_basis': Select(attrs={'required': True, 'v-model': 'rightsBasisSelected'}),
         }
-
-    def clean(self):
-        cleaned_data = super().clean()
-        end_date = cleaned_data.get("end_date")
-        start_date = cleaned_data.get("start_date")
-
-        if end_date and start_date:
-            if start_date > end_date:
-                self.add_error('start_date', "The start date must be before the end date.")
-                self.add_error('end_date', "The end date must be after the start date.")
 
 
 class RightsShellUpdateForm(RightsShellForm):
@@ -203,7 +221,22 @@ class StatuteForm(RightsShellForm):
         }
 
 
-class RightsGrantedForm(ModelForm):
+class RightsGrantedForm(DatesFormMixin, ModelForm):
+    begin_field = "restriction_begin"
+    end_field = "restriction_end"
+    restriction_begin = ChoiceField(
+        label="Start of Restriction",
+        choices=(("", "-------"),
+                 ("start_date", "On a specific date"),
+                 ("start_date_period", "After an embargo period"),
+                 ("start_date_period_zero", "On creation date of materials")))
+    restriction_end = ChoiceField(
+        label="End of Restriction",
+        choices=(("", "-------"),
+                 ("end_date", "On a specific date"),
+                 ("end_date_period", "After an embargo period"),
+                 ("end_date_open", "No end date")))
+
     class Meta:
         model = RightsGranted
         fields = [
@@ -217,16 +250,6 @@ class RightsGrantedForm(ModelForm):
             'end_date_period',
             'end_date_open',
         ]
-
-    def clean(self):
-        cleaned_data = super().clean()
-        end_date = cleaned_data.get("end_date")
-        start_date = cleaned_data.get("start_date")
-
-        if end_date and start_date:
-            if start_date > end_date:
-                self.add_error('start_date', "The start date must be before the end date.")
-                self.add_error('end_date', "The end date must be after the start date.")
 
 
 RightsGrantedFormSet = inlineformset_factory(
