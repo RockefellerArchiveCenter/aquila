@@ -115,7 +115,9 @@ class RightsShellForm(DatesFormMixin, ModelForm):
             'start_date_period': "Start Date Embargo Period (in years)",
             'end_date_period': "End Date Embargo Period (in years)",
             'start_date': "Start Date (yyyy-mm-dd)",
-            'end_date': "End Date (yyyy-mm-dd)"
+            'end_date': "End Date (yyyy-mm-dd)",
+            'jurisdiction': 'Jurisdiction (2-letter country code)',
+            'determination_date': "Determination date (yyyy-mm-dd)"
         }
         widgets = {
             'rights_basis': Select(attrs={'required': True, 'v-model': 'rightsBasisSelected'}),
