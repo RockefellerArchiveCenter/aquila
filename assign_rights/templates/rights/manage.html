@@ -7,6 +7,7 @@
 <div class="grid">
   <form class="form--manage" action="." method="POST" accept-charset="utf-8" id="vue-form" novalidate>
     {% csrf_token %}
+    <p class="required-legend">*Required field</p>
     {% if object.id %}
     <input type="hidden" name="rights_basis" value="{{form.rights_basis.value}}" />
     {% endif %}

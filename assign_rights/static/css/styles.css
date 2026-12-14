@@ -76,3 +76,7 @@ used in crispy forms bootstrap4 templates */
   padding: 10px;
 }
 
+
+.required-legend {
+  text-align: right;
+}
